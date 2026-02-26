@@ -1,25 +1,50 @@
-import logo from './logo.svg';
 import './App.css';
+import RepetitionExercise from "./components/RepetitionExercise";
+import DurationExercise from "./components/DurationExercise";
+import { useState } from 'react';
+
+//https://www.geeksforgeeks.org/reactjs/reactjs-state/ used this to help work out some logic and setup
+//https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Frameworks_libraries/React_interactivity_events_state and this to get a refresher on how buttons work/how to put onClick there bc i kept messing up syntax doing it from memory (lmao)
+
 
 function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+//We want exerciseScreen to be the main screen. it offers the menu of buttons when at 0. we will use setExercise to change the state depending on the button pressed.
+//Using if/else for this
+//Depending on what the user presses, the appropriate component will be rendered.
+
+const [exerciseScreen, setExercise] = useState(0);
+
+if(exerciseScreen === "Push-ups"){
+
+return(
+  <RepetitionExercise />
+);
+
+}
+
+else if(exerciseScreen === "Running"){
+
+return(
+  <DurationExercise />
+);
+
+}
+
+return(
+      <div className="App">
+          <h1>Exercise App</h1>
+          <p>Select an exercise:</p>
+      
+      <div className="buttons">
+          <button onClick={() => setExercise("Push-ups")} >Push-ups</button> 
+          <button onClick={() => setExercise("Running")} >Running</button>
+      </div>
+
     </div>
-  );
+
+);
+
 }
 
 export default App;
+
