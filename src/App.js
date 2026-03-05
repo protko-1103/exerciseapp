@@ -1,6 +1,7 @@
 import './App.css';
 import RepetitionExercise from "./components/RepetitionExercise";
 import DurationExercise from "./components/DurationExercise";
+import NewExercise from "./components/NewExercise";
 import { useState } from 'react';
 
 //https://www.geeksforgeeks.org/reactjs/reactjs-state/ used this to help work out some logic and setup
@@ -12,12 +13,12 @@ function App() {
 //Using if/else for this
 //Depending on what the user presses, the appropriate component will be rendered.
 
-const [exerciseScreen, setExercise] = useState(0);
+const [exerciseScreen, setExercise] = useState(null);
 
 if(exerciseScreen === "Push-ups"){
 
 return(
-  <RepetitionExercise />
+  <RepetitionExercise setExercise={setExercise} />
 );
 
 }
@@ -25,7 +26,14 @@ return(
 else if(exerciseScreen === "Running"){
 
 return(
-  <DurationExercise />
+  <DurationExercise setExercise={setExercise} />
+);
+}
+
+else if(exerciseScreen === "Plank"){
+
+return(
+  <NewExercise setExercise={setExercise}/>
 );
 
 }
@@ -38,6 +46,7 @@ return(
       <div className="buttons">
           <button onClick={() => setExercise("Push-ups")} >Push-ups</button> 
           <button onClick={() => setExercise("Running")} >Running</button>
+          <button onClick={() => setExercise("Plank")} >Plank</button>
       </div>
 
     </div>

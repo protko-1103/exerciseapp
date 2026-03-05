@@ -7,7 +7,7 @@
 
 import { useEffect, useState } from 'react';
 
-function DurationExercise() {
+function DurationExercise({ setExercise }) {
 
 const [time, setTime] = useState(0); 
 //just like before, we need to establish a state for the timer. by default, it'll start from 0, but we can change it with setTime.
@@ -37,10 +37,15 @@ useEffect(() => {
     return (
         <div className="Duration">
             <h2>Running</h2>
+            <p>The action or movement of propelling yourself forward rapidly on foot.</p>
             <p>Timer: {min}:{sec} </p>
+
+            <div className="buttons">
             <button onClick={() => setTimerRunning(true)}>Start</button> {/*makes this actually start*/}
             <button onClick={() => {setTime(0); setTimerRunning(false);}}>Reset</button> {/*go back to 0*/}
-            <button>Return</button>  
+            <button onClick={() => setExercise(null)}>Return</button>  
+            </div>
+
         </div>
     );
 }
